@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Fadhlan — AI Product Builder · CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background:#fff; color:#141414; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.6pt; line-height: 1.42; }
+  .page { max-width: 190mm; margin: 0 auto; padding: 10mm 0 14mm; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111; padding-bottom: 7px; }
+  h1 { margin: 0; font-size: 22pt; letter-spacing: -0.4px; font-weight: 800; }
+  .role { font-size: 10pt; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color:#333; margin-top: 3px; }
+  .contact { text-align: right; font-size: 9pt; color:#333; line-height: 1.55; }
+  .contact a { color:#141414; text-decoration: none; border-bottom: 1px solid #999; }
+  h2 { font-size: 9.4pt; letter-spacing: .16em; text-transform: uppercase; margin: 14px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #cfcfcf; font-weight: 800; }
+  p { margin: 0 0 6px; }
+  ul { margin: 0 0 6px 0; padding-left: 15px; }
+  li { margin-bottom: 3px; }
+  .lead { font-size: 10.8pt; }
+  .metrics { display: flex; gap: 0; border: 1px solid #d5d5d5; border-radius: 6px; overflow: hidden; margin: 6px 0 4px; }
+  .metrics div { flex: 1; padding: 7px 9px; border-right: 1px solid #e3e3e3; }
+  .metrics div:last-child { border-right: 0; }
+  .metrics b { display: block; font-size: 14pt; letter-spacing: -0.3px; }
+  .metrics span { display: block; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .09em; color:#555; margin-top: 1px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .job { margin-bottom: 8px; }
+  .job:last-child { margin-bottom: 0; }
+  .title { font-weight: 700; font-size: 10.8pt; }
+  .where { font-size: 9.4pt; color:#444; }
+  .when { font-size: 9pt; color:#555; white-space: nowrap; }
+  .tag { display:inline-block; font-size: 8.6pt; border:1px solid #cfcfcf; border-radius: 999px; padding: 1px 7px; margin: 0 4px 4px 0; color:#222; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin-top: 2px; }
+  th { text-align: left; font-size: 8.4pt; letter-spacing: .1em; text-transform: uppercase; color:#555; border-bottom: 1px solid #cfcfcf; padding: 3px 4px 3px 0; font-weight: 700; }
+  td { padding: 3px 4px 3px 0; border-bottom: 1px solid #ececec; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .muted { color:#555; font-size: 9.2pt; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .page { padding-top: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Fadhlan</h1>
+      <div class="role">AI Product Builder</div>
+    </div>
+    <div class="contact">
+      Bandung, Indonesia · UTC+7 · open to remote<br>
+      <a href="mailto:fadhlanoncin1@gmail.com">fadhlanoncin1@gmail.com</a> · +62 815-1512-1602<br>
+      <a href="https://yumina.io/@oncin?as=visitor">yumina.io/@oncin</a> · [portfolio URL]
+    </div>
+  </header>
+
+  <h2>Summary</h2>
+  <p class="lead">I ship AI-native products end to end: model-driven interfaces, persistent game state, and the verification loops that keep them honest. Twelve live products are in front of real players today. I work agent-first — I write the spec, direct coding agents, and own architecture and correctness.</p>
+
+  <div class="metrics">
+    <div><b>12</b><span>live products shipped</span></div>
+    <div><b>7,593</b><span>plays</span></div>
+    <div><b>668,133</b><span>AI-written interactions</span></div>
+    <div><b>7,606</b><span>downloads</span></div>
+  </div>
+
+  <h2>What I build</h2>
+  <ul>
+    <li><b>Custom frontends, per product.</b> Each world ships its own TSX/React interface — HUDs, state panels, and phase-gated controls that read from live game variables.</li>
+    <li><b>State the model can’t corrupt.</b> The model writes prose plus a structured state block; the card’s frontend parses it, calls <code>patchVariables</code>, and re-renders. The server only stores narration. The model proposes, the UI decides.</li>
+    <li><b>Prompt and lorebook systems at scale.</b> Aegis Academy runs 568 entries, 23 variables, 18 UI modules on a 107,000-line lore master, with English, Simplified Chinese and Korean builds.</li>
+    <li><b>Model output discipline.</b> Confidentiality and anti-spoiler rules wired into the system prompts so characters never leak game machinery; evaluation-style checks before shipping.</li>
+    <li><b>Agent-first delivery.</b> Spec first, then delegate implementation to coding agents, then verify with automated checks and live runs — holding the line on architecture and correctness.</li>
+  </ul>
+
+  <h2>Selected products</h2>
+  <table>
+    <thead><tr><th>Product</th><th>What it does</th><th class="num">Plays</th><th class="num">AI messages</th></tr></thead>
+    <tbody>
+      <tr><td><b>Xianxia Cultivation Simulator</b></td><td>Mortal-to-ancestor sect sandbox; the world grows as you play</td><td class="num">1,182</td><td class="num">71,213</td></tr>
+      <tr><td><b>Magic &amp; Knights Fantasy Simulator</b></td><td>Player-defined fantasy scale, from village hedgeman to Demon Kings</td><td class="num">1,096</td><td class="num">58,763</td></tr>
+      <tr><td><b>Re:Zero Simulator</b></td><td>Arcs 1–5 as one persistent world; canon around you, never a script</td><td class="num">1,012</td><td class="num">98,141</td></tr>
+      <tr><td><b>Hogwarts Simulator</b></td><td>Persistent school timeline, original or canon character</td><td class="num">885</td><td class="num">89,793</td></tr>
+      <tr><td><b>Aegis Academy</b></td><td>Original IP — 2042, refuge Earth, Meridian Island Awakened academy; three-language builds</td><td class="num">592</td><td class="num">51,551</td></tr>
+    </tbody>
+  </table>
+  <div class="muted" style="margin-top:4px">All 12 live at yumina.io/@oncin · source is private; walkthrough on request</div>
+
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="row"><div class="title">Independent AI Product Builder <span class="where">— Yumina</span></div><span class="when">2025 – present</span></div>
+    <ul>
+      <li>Designed, built, shipped and operate 12 live persistent AI roleplay/game products, most with Simplified Chinese and Korean localisations.</li>
+      <li>Own the whole stack of each product: TSX/React interface, game-state variables, lorebook/prompt architecture, QA against real sessions.</li>
+      <li>Published paid membership tiers (from $2.99) and a commissioned-world offering at $399.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div class="title">Sales <span class="where">— Informa IBCC, Bandung</span></div><span class="when">current</span></div>
+    <ul>
+      <li>Consultative sales; builds quotes and handles customer product questions across the range.</li>
+    </ul>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><div class="title">S1 Sains Data — Universitas Terbuka <span class="where">(in progress)</span></div><span class="when">NIM 056063992</span></div>
+
+  <h2>Stack</h2>
+  <div>
+    <span class="tag">TypeScript</span><span class="tag">TSX / React</span><span class="tag">LLM prompt &amp; context design</span><span class="tag">Agent-first development (Claude Code · Codex)</span><span class="tag">Verification loops &amp; automated checks</span><span class="tag">JSON build pipelines</span><span class="tag">Git</span><span class="tag">SQL &amp; Python (data-science coursework)</span><span class="tag">English / Indonesian (native) / Mandarin (basic)</span>
+  </div>
+
+</div>
+</body>
+</html>
