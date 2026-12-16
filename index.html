@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Oncin — AI-native game builder</title>
+<style>
+  :root{
+    --bg:#08070a; --panel:#101013; --line:rgba(255,255,255,.08);
+    --text:#f4efe5; --muted:#9d968a; --gold:#c9a227; --gold-soft:#e8cf7a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:56px 22px 72px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em;font-weight:750}
+  h1 span{color:var(--gold-soft)}
+  .lede{font-size:clamp(16px,2vw,19px);color:#d9d2c4;max-width:62ch;margin:0 0 8px}
+  .loc{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-top:14px}
+  .divider{height:1px;background:linear-gradient(90deg,var(--gold),transparent 65%);margin:38px 0;opacity:.35}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .stat{background:var(--panel);padding:20px 18px}
+  .stat b{display:block;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;font-weight:750;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:6px}
+  .source{font-size:12px;color:var(--muted);margin-top:12px}
+  .source a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(201,162,39,.35)}
+
+  h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:46px 0 16px;font-weight:700}
+  .prose{max-width:70ch;color:#d6cfc1;font-size:16px}
+  .prose p{margin:0 0 12px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;transition:border-color .18s ease,transform .18s ease}
+  .card:hover{border-color:rgba(201,162,39,.45);transform:translateY(-2px)}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .card h3{font-size:16px;margin:0;letter-spacing:-.01em;font-weight:700}
+  .rank{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);opacity:.9}
+  .card p{margin:0;font-size:13.5px;color:#bfb8aa}
+  .card p.ph{color:#7d776c;font-style:italic}
+  .nums{display:flex;gap:14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:6px;border-top:1px dashed var(--line);margin-top:auto}
+  .nums b{color:var(--text);font-weight:650}
+
+  .showcase{border:1px solid rgba(201,162,39,.38);border-radius:16px;padding:22px 22px 20px;background:linear-gradient(180deg,rgba(201,162,39,.07),rgba(201,162,39,0))}
+  .showcase h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+  .showcase p{margin:0;font-size:15px;color:#d6cfc1;max-width:68ch}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--gold-soft)}
+
+  .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .stack div{background:var(--panel);padding:16px 18px}
+  .stack b{display:block;font-size:14px;margin-bottom:4px}
+  .stack span{font-size:13px;color:var(--muted)}
+
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--gold-soft);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:760px){
+    .wrap{padding:40px 18px 56px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:last-child{grid-column:span 2}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Oncin</div>
+    <h1>Twelve live AI games.<br>Real players. <span>Built solo, with an AI pair.</span></h1>
+    <p class="lede">I build persistent, LLM-driven roleplaying simulators on the Yumina engine — custom TSX interfaces, lorebook entries, game-state variables, and AI narration that keeps a world consistent across hundreds of turns.</p>
+    <div class="loc">Bandung, Indonesia · UTC+7 · open to remote roles</div>
+  </header>
+
+  <div class="divider"></div>
+
+  <section aria-label="Numbers">
+    <div class="stats">
+      <div class="stat"><b>12</b><span>worlds shipped</span></div>
+      <div class="stat"><b>7,593</b><span>plays</span></div>
+      <div class="stat"><b>668,133</b><span>in-game AI messages</span></div>
+      <div class="stat"><b>7,606</b><span>downloads</span></div>
+      <div class="stat"><b>139</b><span>followers</span></div>
+    </div>
+    <p class="source">Read from the live creator profile on 16 Dec 2026 — <a href="https://yumina.io/@oncin?as=visitor" target="_blank" rel="noopener">yumina.io/@oncin</a>. Per-world numbers below: plays · messages (interactions).</p>
+  </section>
+
+  <h2>What this is</h2>
+  <div class="prose">
+    <p>Each world is a shipped product, not a prototype: a player opens it, the AI narrates, the state persists, and the interface reacts. Twelve of them are live right now, most in English with Simplified Chinese and Korean localisations alongside.</p>
+    <p>Works across an entire franchise lineup — Hogwarts, Naruto, Re:Zero, Sword Art Online, Classroom of the Elite, Omniscient Reader's Viewpoint, Lord of the Mysteries — plus original settings built from scratch.</p>
+  </div>
+
+  <h2>The worlds</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top"><h3>Xianxia Cultivation Simulator</h3><span class="rank">#1 · 1,182</span></div>
+      <div class="tag">Cultivation / Xianxia</div>
+      <p>Start as a nameless mortal, claw into a sect, then become an ancestor, found a kingdom — or ditch cultivation and open a restaurant.</p>
+      <div class="nums"><span><b>1,182</b> plays</span><span><b>71,213</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Magic &amp; Knights Fantasy Simulator</h3><span class="rank">#2 · 1,096</span></div>
+      <div class="tag">Fantasy / Knights</div>
+      <p>Villager, squire, hedge mage or goblin merchant — and you set the ceiling: low fantasy, or Archmages and Demon Kings.</p>
+      <div class="nums"><span><b>1,096</b> plays</span><span><b>58,763</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Re:Zero Simulator</h3><span class="rank">#3 · 1,012</span></div>
+      <div class="tag">Fan sim · Re:Zero</div>
+      <p>From the Royal Capital to Sanctuary, Arcs 1 through 5 — play your own character, or step into a canon one, and branch the story.</p>
+      <div class="nums"><span><b>1,012</b> plays</span><span><b>98,141</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Hogwarts Simulator</h3><span class="rank">#4 · 885</span></div>
+      <div class="tag">Fan sim · Harry Potter</div>
+      <p>Study at Hogwarts and live a life never written in the books — original or canon character, the original story unfolding around you.</p>
+      <div class="nums"><span><b>885</b> plays</span><span><b>89,793</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Universal Simulator</h3><span class="rank">#5 · 656</span></div>
+      <div class="tag">Sandbox · define a universe</div>
+      <p>You define the universe first, then live in it. The full ONCIN stack with no preset setting.</p>
+      <div class="nums"><span><b>656</b> plays</span><span><b>66,648</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Sword Art Online Simulator</h3><span class="rank">#6 · 651</span></div>
+      <div class="tag">Fan sim · Sword Art Online</div>
+      <p>Aincrad, Alfheim, Gun Gale, Underworld — seven arcs as one continuous world where your branch becomes its own continuity.</p>
+      <div class="nums"><span><b>651</b> plays</span><span><b>53,550</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Aegis Academy</h3><span class="rank">#7 · 592</span></div>
+      <div class="tag">Original IP</div>
+      <p>Original IP: 2042, Earth as a refuge world in an interdimensional war, and Meridian Island&rsquo;s hardest Awakened academy.</p>
+      <div class="nums"><span><b>592</b> plays</span><span><b>51,551</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Classroom of the Elite Simulator</h3><span class="rank">#8 · 550</span></div>
+      <div class="tag">Fan sim · Classroom of the Elite</div>
+      <p>Advanced Nurturing High School: private points, special exams, class competition, reputation, Student Council politics.</p>
+      <div class="nums"><span><b>550</b> plays</span><span><b>73,706</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Naruto Simulator</h3><span class="rank">#9 · 433</span></div>
+      <div class="tag">Fan sim · Naruto</div>
+      <p>Academy student, clan heir or missing-nin — villages, missions, training, and a story that never has to follow canon.</p>
+      <div class="nums"><span><b>433</b> plays</span><span><b>47,755</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Omniscient Reader’s Viewpoint Simulator</h3><span class="rank">#10 · 232</span></div>
+      <div class="tag">Fan sim · Omniscient Reader’s Viewpoint</div>
+      <p>Survive Seoul’s opening scenarios, form alliances, meet constellations, or change the story as a reader who already knows it.</p>
+      <div class="nums"><span><b>232</b> plays</span><span><b>38,549</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Tower of Trials</h3><span class="rank">#11 · 173</span></div>
+      <div class="tag mono">[ SELECTION &amp; EVOLUTION ENGINE ]</div>
+      <p>The most system-heavy card in the set.</p>
+      <div class="nums"><span><b>173</b> plays</span><span><b>14,113</b> messages</span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Lord of the Mysteries Simulator</h3><span class="rank">#12 · 131</span></div>
+      <div class="tag">Fan sim · Lord of the Mysteries</div>
+      <p>Tingen to Backlund — Beyonders, pathways, and a city full of secrets.</p>
+      <div class="nums"><span><b>131</b> plays</span><span><b>4,351</b> messages</span></div>
+    </div>
+
+  </div>
+
+  <h2>Technical showcase</h2>
+  <div class="showcase">
+    <h3>Tower of Trials · <span class="mono">[ SELECTION &amp; EVOLUTION ENGINE ]</span></h3>
+    <p>The card runs its own custom interface and state machine on top of the engine: the LLM writes narration and structured state blocks, and the card’s TSX frontend reads them and drives the UI. This is the piece to walk through on camera if you want to see the code rather than the games. By the numbers: Aegis Academy alone runs 568 entries, 23 variables and 18 UI modules, on a 107,000-line lore master.</p>
+  </div>
+
+  <h2>The turn, step by step</h2>
+  <div style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;margin-bottom:6px">
+    <div style="display:grid;grid-template-columns:46px 1fr;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold-soft);font-size:13px">01</div>
+      <div><b style="font-size:14px">Player sends a message</b><div style="font-size:13px;color:var(--muted);margin-top:3px">The server stores it. That is the whole job it does with it.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:46px 1fr;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold-soft);font-size:13px">02</div>
+      <div><b style="font-size:14px">The model writes prose and a state block</b><div style="font-size:13px;color:var(--muted);margin-top:3px">Narration plus structured intent &mdash; a floor change, an item, a status. It proposes; it does not commit.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:46px 1fr;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold-soft);font-size:13px">03</div>
+      <div><b style="font-size:14px">The card&rsquo;s TSX frontend parses the block</b><div style="font-size:13px;color:var(--muted);margin-top:3px">The interface reads the finished reply and calls <span class="mono">patchVariables</span> with the values it understood.</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:46px 1fr;gap:14px;padding:16px 18px">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold-soft);font-size:13px">04</div>
+      <div><b style="font-size:14px">The interface re-renders</b><div style="font-size:13px;color:var(--muted);margin-top:3px">Panels, HUD, phase-gated controls and status readouts all draw from the variables the card owns.</div></div>
+    </div>
+  </div>
+  <p class="source" style="margin-top:14px;max-width:74ch;font-size:13px;color:var(--muted)">The model proposes, the UI decides. That split is why a bad turn cannot corrupt a world &mdash; and why twelve very different games run on one engine.</p>
+
+  <h2>How it’s built</h2>
+  <div class="stack">
+    <div><b>Custom TSX interfaces</b><span>Each world has its own UI: panels, HUDs, state readouts, and controls that react to game variables.</span></div>
+    <div><b>State that survives</b><span>Lorebook entries, variables, and structured state blocks keep a world consistent turn after turn.</span></div>
+    <div><b>LLM as narrator</b><span>Scene direction, character voices, and story logic run on a live model; the card owns the rules.</span></div>
+    <div><b>Shipped solo</b><span>Twelve live products, built and maintained alongside a full-time job and an S1 Data Science degree.</span></div>
+  </div>
+
+  <footer>
+    <div>Play everything at <a href="https://yumina.io/@oncin?as=visitor" target="_blank" rel="noopener">yumina.io/@oncin</a> <span style="opacity:.6">(world deep-links need a Yumina account — this profile shows all 12)</span></div>
+    <div style="display:flex;gap:18px;align-items:center">
+      <span style="opacity:.85">Private source &middot; walkthrough on request</span>
+      <a href="#" target="_blank" rel="noopener">Email</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
